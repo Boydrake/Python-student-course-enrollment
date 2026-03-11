@@ -1,0 +1,66 @@
+StudentPlusCourse = []
+Students_Enrolled = []
+Courses = ["1.Algebra", "2.Geometry", "3.Biology", "4.Chemistry", "5.English", "6.World History", "7.Spanish", "8.Physical Education", "9.Art", "10.Computer Science"]
+Course_Names = {"1": "Algebra", "2": "Geometry", "3": "Biology", "4": "Chemistry", "5": "English", "6": "World History", "7": "Spanish", "8": "Physical Education", "9": "Art", "10": "Computer Science"}
+
+def enroll_student(name):
+    print(f"\nHere are the available courses:")
+    print(" ")
+    for course in Courses:
+        print(course)
+    print(" ")
+
+    Student_Courses = []
+    Courses_Selected = 0
+
+    while Courses_Selected < 7:
+        print(f"You have selected {Courses_Selected} out of 7 courses.")
+        Selection_Input = input("Please select a course using numbers 1-10: ")
+
+        if Selection_Input in Course_Names:
+            course = Course_Names[Selection_Input]
+            if course in Student_Courses:
+                print("You already selected that course. Please choose a different one.")
+            else:
+                confirm = input(f"Are you sure you want {course}? (yes/no): ")
+                if confirm.lower() == "yes":
+                    Student_Courses.append(course)
+                    Courses_Selected += 1
+                    print("Course added.")
+                else:
+                    print("Course not added.")
+        else:
+            print("Invalid selection. Please enter a number 1-10.")
+
+    StudentPlusCourse.append(name)
+    for course in Student_Courses:
+        StudentPlusCourse.append(course)
+    Students_Enrolled.append(name)
+
+    print(f"\nHere are the courses for {name}:")
+    for course in Student_Courses:
+        print(" -", course)
+
+User_Input = ""
+while User_Input != "quit":
+    First_Student = input("\nPlease type the student's name: ")
+    Students_Enrolled.append(First_Student)
+    print(f"Hi, {First_Student}!")
+    enroll_student(First_Student)
+
+    print(" ")
+    Additional_Student = input("Do you want to enroll another student? (yes/no): ")
+
+    if Additional_Student.lower() == "yes":
+        pass
+    else:
+        choice = input("Do you want to quit or print out all students and courses? (print/quit): ")
+        if choice.lower() == "print":
+            print("\nAll enrolled students and courses:")
+            print(StudentPlusCourse)
+            print(" ")
+            quit2 = input("Do you want to quit now? (yes/no): ")
+            if quit2.lower() == "yes":
+                User_Input = "quit"
+        elif choice.lower() == "quit":
+            User_Input = "quit"
